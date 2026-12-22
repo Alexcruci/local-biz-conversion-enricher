@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "local-biz-conversion-enricher",
+  "title": "Local Business Conversion & Tech Stack Lead Enricher",
+  "description": "Chain directly after Google Maps Scraper! Fast HTTP/Cheerio enricher that detects missing online booking widgets (Calendly/Doctolib/Fresha), missing live chat/WhatsApp, legacy CMS/subdomains, non-HTTPS sites, extracts emails/phones/socials, and outputs a 0-100 Agency Opportunity Score.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile"
+}

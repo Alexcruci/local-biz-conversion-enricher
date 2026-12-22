@@ -1,0 +1,15 @@
+{
+  "name": "local-biz-conversion-enricher",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Enrich Google Maps & local business URLs with booking widgets, live chat, CMS tech stack, contact emails, and Agency Opportunity Score.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test:local": "node src/main.js --local https://alexcruci.github.io/agentforge/"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0"
+  }
+}

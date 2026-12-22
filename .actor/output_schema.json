@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Enriched Local Business Leads",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Enriched Leads Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
