@@ -62,22 +62,25 @@ async function fetchSite(url, timeoutMs) {
       signal: ctrl.signal
     });
     const html = await res.text();
-    return { ok: res.ok, status: res.status, finalUrl: res.url, html, responseTimeMs: Date.now() - start };
+    return { ok: res.ok, status: res.status, finalUrl: res.url, html, responseTimeMs: Date.now() - start, fetchStatus: res.ok ? "ok" : "http_error" };
   } catch (err) {
-    return { ok: false, status: 0, finalUrl: url, html: "", responseTimeMs: Date.now() - start, error: err.message };
+    const isTimeout = err?.name === "AbortError" || /abort|timeout/i.test(err?.message || "");
+    return { ok: false, status: 0, finalUrl: url, html: "", responseTimeMs: Date.now() - start, fetchStatus: isTimeout ? "timeout" : "network_error", error: err.message };
   } finally {
     clearTimeout(t);
   }
 }
 
 export async function enrichLocalBusiness(rawUrl, timeoutMs = 10000) {
+  const checkedAt = new Date().toISOString();
   const parsed = normalizeUrl(rawUrl);
-  if (!parsed) return { inputUrl: rawUrl, error: "Invalid URL", agencyOpportunityScore: 0 };
+  if (!parsed) return { checkedAt, fetchStatus: "invalid_url", inputUrl: rawUrl, error: "Invalid URL", agencyOpportunityScore: 0 };
 
   const res = await fetchSite(parsed.href, timeoutMs);
   if (!res.ok || !res.html) {
     return {
-      auditedAt: new Date().toISOString(),
+      checkedAt,
+      fetchStatus: res.fetchStatus,
       url: parsed.href,
       hostname: parsed.hostname,
       httpStatus: res.status,
@@ -153,7 +156,8 @@ export async function enrichLocalBusiness(rawUrl, timeoutMs = 10000) {
     : "Modern conversion stack already installed.";
 
   return {
-    auditedAt: new Date().toISOString(),
+    checkedAt,
+    fetchStatus: res.fetchStatus,
     url: res.finalUrl,
     hostname: parsed.hostname,
     title: $("title").first().text().trim(),
